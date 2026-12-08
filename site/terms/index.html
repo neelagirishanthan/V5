@@ -57,6 +57,13 @@
 .disclaimer b { display: block; font: 800 11px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--kumkum); margin-bottom: 8px; }
 .disclaimer p { margin: 0; font-size: 14.5px; }
 .glance .nt { white-space: nowrap; font-weight: 700; font-family: var(--label); }
+.pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; break-inside: avoid; }
+.pay .step { border: 1px solid var(--line); border-top: 4px solid var(--kumkum); border-radius: 6px; padding: 12px 14px; display: grid; gap: 4px; }
+.pay .step:nth-child(2) { border-top-color: var(--haldi); }
+.pay .step:nth-child(3) { border-top-color: var(--leaf); }
+.pay .pct { font: 800 24px/1 var(--label); color: var(--ink); }
+.pay .when { font: 700 13px/1.3 var(--label); }
+.pay .what { font-size: 13px; color: var(--muted); }
 .applies { font-size: 14px; color: var(--muted); margin: -6px 0 14px; }
 
 .schedule { margin-top: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 26px 28px; background: #fffdfa; }
@@ -126,7 +133,7 @@
   <article class="doc">
     <header class="doc-head">
       <img src="/assets/logo.svg" alt="V5 Events · Event Management · Seattle" width="430" height="120">
-      <div class="doc-meta"><b>Standard Service Terms</b>Effective 7 November 2026</div>
+      <div class="doc-meta"><b>Standard Service Terms</b>Effective 8 December 2026</div>
     </header>
     <div class="doc-rule" aria-hidden="true"></div>
 
@@ -158,6 +165,7 @@
             <tr><th scope="row">Garlands</th><td>Fresh garlands delivered on the day</td><td>Confirm the type and number for each ceremony</td><td class="nt">30 days</td></tr>
             <tr><th scope="row">Service add-ons</th><td>Optional extras such as grand entrances and special touches, planned in writing</td><td>Approve the plan and anything over budget</td><td class="nt">30 days</td></tr>
             <tr><th scope="row">Accommodation</th><td>Rental stays near your venues, sized to your guests</td><td>Guest list 14 days ahead; cover any damage to the property. Prices vary with availability</td><td class="nt">60 days</td></tr>
+            <tr><th scope="row">Payment</th><td>30% deposit to start work, 50% one week before, 20% after</td><td>Pay each instalment on time (see section 11)</td><td class="nt">At booking</td></tr>
             <tr><th scope="row">Event day</th><td>Our team on site from setup to close</td><td>Keep your V5 coordinator informed of any changes</td><td class="nt">Included</td></tr>
           </tbody>
         </table>
@@ -272,9 +280,17 @@
       <section class="clause" id="payment"><div class="num">11</div><div>
         <h2>Payment and cancellation</h2>
         <ol>
-          <li data-n="11.1"><span><b>Deposit.</b> A non-refundable deposit of 30% of the event budget is due within 24 hours of booking. Your dates are confirmed once we receive it.</span></li>
-          <li data-n="11.2">Prices, the rest of the payment schedule and cancellation terms are set out in your event agreement, following the quote we send you.</li>
+          <li data-n="11.1">The total price is set out in your event agreement, following the quote we send you. It is paid in three instalments.</li>
+          <li data-n="11.2"><span><b>Initial deposit: 30%.</b> Due within 24 hours of booking. We start work on your celebration once it is received, and your dates are confirmed. The deposit is non-refundable.</span></li>
+          <li data-n="11.3"><span><b>Second payment: 50%.</b> Due one week before the first event.</span></li>
+          <li data-n="11.4"><span><b>Final payment: 20%.</b> Due within 2 days after the final event.</span></li>
+          <li data-n="11.5">Cancellation terms are set out in your event agreement.</li>
         </ol>
+        <div class="pay" role="list" aria-label="Payment schedule">
+          <div class="step" role="listitem"><span class="pct">30%</span><span class="when">Within 24 hours of booking</span><span class="what">Initial deposit · non-refundable</span></div>
+          <div class="step" role="listitem"><span class="pct">50%</span><span class="when">One week before the first event</span><span class="what">Second payment</span></div>
+          <div class="step" role="listitem"><span class="pct">20%</span><span class="when">Within 2 days after the final event</span><span class="what">Final payment</span></div>
+        </div>
       </div></section>
 
       <section class="schedule" id="schedule-a">
@@ -294,7 +310,7 @@
         <div class="contact-card"><b>Contact</b>V5 Events · Seattle area, WA<br>Call or WhatsApp <a href="tel:+14255031212">(425) 503-1212</a><br>Email <a href="mailto:v5eventhub@gmail.com">v5eventhub@gmail.com</a><br><a href="https://v5-events.com/">v5-events.com</a></div>
       </section>
     </div>
-    <footer class="doc-foot"><span>V5 Events · Standard Service Terms · v5-events.com</span><span>Effective 7 November 2026</span></footer>
+    <footer class="doc-foot"><span>V5 Events · Standard Service Terms · v5-events.com</span><span>Effective 8 December 2026</span></footer>
   </article>
 </main>
 

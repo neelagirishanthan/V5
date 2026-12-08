@@ -60,7 +60,7 @@ function buildEmail(d, site) {
   <ol style="font-size:15px;line-height:1.7;margin:0 0 22px;padding-left:20px">
     <li>We review your details and may call you with a few questions.</li>
     <li>We send you a clear quote and your event agreement.</li>
-    <li>A non-refundable 30% deposit, due within 24 hours of booking, confirms your dates.</li>
+    <li>A non-refundable 30% deposit, due within 24 hours of booking, confirms your dates and starts our work. Then 50% is due one week before your first event, and the final 20% within 2 days after your last event.</li>
   </ol>
   <p style="font-size:14px;line-height:1.6;margin:0 0 22px;background:#fffaf3;border-left:3px solid #9b1c2c;padding:12px 14px">
     <b>Need to change something?</b> Please submit a new intake form at <a href="${esc(site)}/intake/" style="color:#9b1c2c">v5-events.com/intake</a> with your updated details, and we'll work from the latest one.
@@ -85,7 +85,7 @@ function buildEmail(d, site) {
     "What happens next:",
     "1. We review your details and may call you with a few questions.",
     "2. We send you a clear quote and your event agreement.",
-    "3. A non-refundable 30% deposit, due within 24 hours of booking, confirms your dates.",
+    "3. A non-refundable 30% deposit, due within 24 hours of booking, confirms your dates and starts our work. Then 50% is due one week before your first event, and the final 20% within 2 days after your last event.",
     "",
     `Need to change something? Submit a new intake form at ${site}/intake/ with your updated details.`,
     `Questions? Call or WhatsApp ${PHONE}, or reply to this email.`,

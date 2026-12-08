@@ -197,7 +197,7 @@ async function buildIntakePdf(data, { logoPng, submittedAt = new Date() } = {}) 
   }
 
   heading("Service terms");
-  paragraph(`Accepted: ${data.terms || "Yes"}. Our service terms are attached to this email as a separate PDF. Each service needs at least 30 days' notice (60 days for guest accommodation), and a non-refundable 30% deposit confirms your booking. If your plans change, please submit a new intake form with your updated details.`, MARGIN, contentW, { size: 10, color: MUTED });
+  paragraph(`Accepted: ${data.terms || "Yes"}. Our service terms are attached to this email as a separate PDF. Each service needs at least 30 days' notice (60 days for guest accommodation), and payment is in three parts: a non-refundable 30% deposit to book, 50% one week before your first event, and 20% within 2 days after your last event. If your plans change, please submit a new intake form with your updated details.`, MARGIN, contentW, { size: 10, color: MUTED });
 
   // Footer on every page.
   pages.forEach((p, i) => {
