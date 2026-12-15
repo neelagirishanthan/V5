@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 quote calculator</title>
+<meta name="claude:search" content="A simple quote calculator for an events business: type the couple's names, their events with dates and guest counts, and the price for each service, and it adds up the total and splits it into a 30%, 50% and 20% payment schedule. Quotes are saved in a list to reopen later, and each one can be downloaded as a branded customer PDF. Looks like a clean price sheet in maroon and turmeric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf6f2,#170d0f);--panel:light-dark(#fff,#22161a);--ink:light-dark(#2a1418,#f4e9e4);--muted:light-dark(#6a5558,#b8a39f);
+ --line:light-dark(#e6dcd6,#3a2a2d);--brand:light-dark(#9b1c2c,#e8707e);--brand-ink:#fff;--haldi:light-dark(#e3a514,#f2c14e);--soft:light-dark(#fdf3d6,#3a2f14);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--haldi);outline-offset:2px}
+button{cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);padding:10px 16px;min-height:44px;font-weight:600}
+button.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+button.quiet{border-color:transparent;background:none;color:var(--muted)}
+button.x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:0 8px;min-height:44px}
+header{background:#9b1c2c;color:#fff;padding:18px max(16px,calc((100% - 1180px)/2)) 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:6px solid #e3a514}
+header h1{font-size:clamp(28px,4vw,40px)}
+header h1 span{color:#f2c14e}
+header p{margin:4px 0 0;color:#f6e4e4;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+aside h2{font-size:20px}
+.list{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.q{display:block;width:100%;text-align:left;border-radius:10px;border:1px solid var(--line);padding:10px 12px;font-weight:400}
+.q b{display:block;font-weight:700}
+.q span{font-size:14px;color:var(--muted)}
+.q.on{border-color:var(--brand);box-shadow:inset 4px 0 0 var(--brand)}
+.empty{color:var(--muted);font-size:15px}
+main{display:grid;gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+section h2{font-size:24px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,.8fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.items .row{grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,1fr) 44px}
+.money{position:relative}
+.money input{padding-left:24px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.money::before{content:"$";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.head{display:grid;grid-template-columns:inherit;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.add{margin-top:4px}
+.total{background:var(--ink);color:var(--bg);border-color:var(--ink);display:grid;gap:14px}
+.total .big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total .big b{font:400 clamp(40px,6vw,56px)/1 "Rozha One",Georgia,serif}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay div{border-top:4px solid #e3a514;padding-top:8px}
+.pay div:nth-child(1){border-color:#c2384a}.pay div:nth-child(3){border-color:#5fae6e}
+.pay b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.pay span{font-size:14px;opacity:.8}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:8px;align-items:center;font-weight:500;font-size:15px}
+.check input{width:22px;min-height:22px;height:22px;accent-color:#9b1c2c}
+#status{font-size:15px;color:var(--muted)}
+#status.bad{color:var(--bad)}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm.on{display:flex}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
+@media(max-width:560px){.row,.items .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row>:first-child,.items .row>:first-child{grid-column:1/-1}.items .row>:nth-child(2){grid-column:1/-1}.head{display:none}.pay b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>V5 <span>quote calculator</span></h1><p>Type the prices you charge. The total and payment schedule add up for you.</p></div>
+  <button id="new" type="button">New quote</button>
+</header>
+
+<div class="wrap">
+  <aside aria-label="Saved quotes">
+    <h2>Saved quotes</h2>
+    <input id="find" type="search" placeholder="Search names" aria-label="Search saved quotes">
+    <div class="list" id="list"><p class="empty">Loading saved quotes…</p></div>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Customer</h2>
+      <div class="grid">
+        <label>Couple or client names<input id="couple" placeholder="e.g. Raviteja & Rushika" autocomplete="off"></label>
+        <label>Option name<input id="option" placeholder="e.g. Standard, Premium" autocomplete="off"></label>
+        <label>City or venue<input id="city" placeholder="e.g. Bellevue, WA" autocomplete="off"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Events</h2>
+      <div class="row head" aria-hidden="true"><span>Event</span><span>Date</span><span>Guests</span><span></span></div>
+      <div id="events"></div>
+      <button class="add" id="addEvent" type="button">+ Add event</button>
+      <datalist id="eventNames"><option value="Haldi"><option value="Pelli Koduku & Kooturu"><option value="Sangeeth"><option value="Mehandi & Bangles"><option value="Wedding"><option value="Reception"><option value="Vratham"><option value="Birthday party"><option value="Corporate event"></datalist>
+    </section>
+
+    <section class="items">
+      <h2>Prices</h2>
+      <div class="row head" aria-hidden="true"><span>Service</span><span>What's included (shows on the PDF)</span><span>Price</span><span></span></div>
+      <div id="items"></div>
+      <button class="add" id="addItem" type="button">+ Add service</button>
+    </section>
+
+    <section class="total" aria-live="polite">
+      <div class="big"><span>Total</span><b id="total">$0</b></div>
+      <div class="pay">
+        <div><b id="p30">$0</b><span>30% deposit, within 24 hours of booking</span></div>
+        <div><b id="p50">$0</b><span>50%, one week before the first event</span></div>
+        <div><b id="p20">$0</b><span>20%, within 2 days after the last event</span></div>
+      </div>
+    </section>
+
+    <div class="bar">
+      <button class="main" id="save" type="button">Save quote</button>
+      <button id="pdf" type="button">Customer PDF</button>
+      <label class="check"><input type="checkbox" id="breakdown" checked> Show each service's price on the PDF</label>
+      <button class="quiet" id="del" type="button">Delete</button>
+      <span class="confirm" id="confirm">Delete this quote? <button id="yes" type="button">Yes, delete</button><button class="quiet" id="no" type="button">Keep it</button></span>
+      <span id="status" role="status"></span>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const usd = (n) => "$" + Math.round(n || 0).toLocaleString("en-US");
+const DEFAULT_ITEMS = ["Venue", "Décor", "Photography", "Food"];
+let db = null, current = null, quotes = [];
+
+function blank() {
+  return { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), couple: "", option: "", city: "",
+    events: [{ name: "", date: "", guests: "" }], items: DEFAULT_ITEMS.map((name) => ({ name, note: "", amount: "" })), breakdown: true };
+}
+
+function eventRow(e, i) {
+  return `<div class="row" data-i="${i}">
+    <input list="eventNames" data-k="name" value="${esc(e.name)}" placeholder="Event" aria-label="Event name">
+    <input type="date" data-k="date" value="${esc(e.date)}" aria-label="Event date">
+    <input type="number" min="0" inputmode="numeric" data-k="guests" value="${esc(e.guests)}" placeholder="Guests" aria-label="Guests">
+    <button class="x" type="button" data-del="event" aria-label="Remove event">×</button></div>`;
+}
+function itemRow(it, i) {
+  return `<div class="row" data-i="${i}">
+    <input data-k="name" value="${esc(it.name)}" placeholder="Service" aria-label="Service">
+    <input data-k="note" value="${esc(it.note)}" placeholder="Optional details" aria-label="What's included">
+    <span class="money"><input type="number" min="0" step="50" inputmode="decimal" data-k="amount" value="${esc(it.amount)}" placeholder="0" aria-label="Price"></span>
+    <button class="x" type="button" data-del="item" aria-label="Remove service">×</button></div>`;
+}
+
+function render() {
+  $("couple").value = current.couple; $("option").value = current.option; $("city").value = current.city;
+  $("breakdown").checked = current.breakdown !== false;
+  $("events").innerHTML = current.events.map(eventRow).join("");
+  $("items").innerHTML = current.items.map(itemRow).join("");
+  totals(); renderList(); $("confirm").classList.remove("on");
+}
+function total() { return current.items.reduce((s, it) => s + (Number(it.amount) || 0), 0); }
+function totals() {
+  const t = total();
+  $("total").textContent = usd(t);
+  const a = Math.round(t * 0.3), b = Math.round(t * 0.5);
+  $("p30").textContent = usd(a); $("p50").textContent = usd(b); $("p20").textContent = usd(t - a - b);
+}
+function status(msg, bad) { $("status").textContent = msg; $("status").className = bad ? "bad" : ""; }
+
+function renderList() {
+  const q = $("find").value.trim().toLowerCase();
+  const rows = quotes.filter((x) => !q || (x.couple + " " + x.option).toLowerCase().includes(q));
+  if (!db) { $("list").innerHTML = '<p class="empty">Saving is not available here. Open this page on claude.ai while signed in.</p>'; return; }
+  if (!rows.length) { $("list").innerHTML = `<p class="empty">${quotes.length ? "No quotes match." : "No saved quotes yet. Fill in a quote and press Save quote."}</p>`; return; }
+  $("list").innerHTML = rows.map((x) => `<button type="button" class="q${current && x.id === current.id ? " on" : ""}" data-id="${esc(x.id)}">
+    <b>${esc(x.couple || "Unnamed")}${x.option ? " · " + esc(x.option) : ""}</b><span>${usd((x.items || []).reduce((s, it) => s + (Number(it.amount) || 0), 0))}${x.events?.[0]?.date ? " · " + esc(x.events[0].date.slice(0, 7)) : ""}</span></button>`).join("");
+}
+
+// Typing updates the current quote in place; rows are only rebuilt when added or removed.
+document.addEventListener("input", (ev) => {
+  const t = ev.target;
+  if (t.id === "find") return renderList();
+  if (["couple", "option", "city"].includes(t.id)) { current[t.id] = t.value; return; }
+  if (t.id === "breakdown") return;
+  const row = t.closest(".row[data-i]"); if (!row) return;
+  const list = row.parentElement.id === "events" ? current.events : current.items;
+  list[+row.dataset.i][t.dataset.k] = t.value;
+  if (t.dataset.k === "amount") totals();
+});
+$("breakdown").addEventListener("change", (e) => { current.breakdown = e.target.checked; });
+document.addEventListener("click", (ev) => {
+  const del = ev.target.closest("[data-del]");
+  if (del) {
+    const i = +del.closest(".row").dataset.i;
+    (del.dataset.del === "event" ? current.events : current.items).splice(i, 1);
+    render(); return;
+  }
+  const q = ev.target.closest(".q[data-id]");
+  if (q) { const found = quotes.find((x) => x.id === q.dataset.id); if (found) { current = structuredClone(found); render(); status(""); } }
+});
+$("addEvent").addEventListener("click", () => { current.events.push({ name: "", date: "", guests: "" }); render(); $("events").lastElementChild.querySelector("input").focus(); });
+$("addItem").addEventListener("click", () => { current.items.push({ name: "", note: "", amount: "" }); render(); $("items").lastElementChild.querySelector("input").focus(); });
+$("new").addEventListener("click", () => { current = blank(); render(); status("New quote started."); $("couple").focus(); });
+
+$("save").addEventListener("click", async () => {
+  if (!db) return status("Saving is not available here. Open this page on claude.ai while signed in.", true);
+  if (!current.couple.trim()) { $("couple").focus(); return status("Add the couple or client names first.", true); }
+  const doc = { ...structuredClone(current), total: total(), updated: new Date().toISOString() };
+  $("save").disabled = true; status("Saving…");
+  try { await db.doc("quotes/" + current.id).set(doc); status("Saved."); }
+  catch (e) { status("Couldn't save. Check your connection and try again.", true); }
+  finally { $("save").disabled = false; }
+});
+$("del").addEventListener("click", () => $("confirm").classList.add("on"));
+$("no").addEventListener("click", () => $("confirm").classList.remove("on"));
+$("yes").addEventListener("click", async () => {
+  $("confirm").classList.remove("on");
+  if (db && quotes.some((x) => x.id === current.id)) {
+    try { await db.doc("quotes/" + current.id).delete(); } catch (e) { return status("Couldn't delete. Try again.", true); }
+  }
+  current = blank(); render(); status("Quote deleted.");
+});
+
+// Customer PDF: events, prices (optional), total and payment schedule, in V5 colours.
+function buildPdf() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ unit: "pt", format: "letter" });
+  const W = 612, M = 48; let y;
+  const maroon = [155, 28, 44], haldi = [227, 165, 20], ink = [42, 20, 24], muted = [106, 85, 88], line = [230, 220, 214];
+  const txt = (s) => String(s ?? "").replace(/[^\x20-\x7E -ÿ]/g, (c) => ({ "—": "-", "–": "-", "’": "'", "“": '"', "”": '"', "·": "·" }[c] || ""));
+  pdf.setFillColor(...maroon); pdf.rect(0, 0, W, 96, "F"); pdf.setFillColor(...haldi); pdf.rect(0, 96, W, 6, "F");
+  pdf.setTextColor(255, 255, 255); pdf.setFont("times", "bold"); pdf.setFontSize(26); pdf.text("V5 Events", M, 50);
+  pdf.setFont("helvetica", "bold"); pdf.setFontSize(8.5); pdf.setTextColor(242, 193, 78); pdf.text("WEDDINGS · BIRTHDAYS · CORPORATE EVENTS · SEATTLE", M, 70);
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.setTextColor(255, 255, 255);
+  ["(425) 503-1212", "v5eventhub@gmail.com", "v5-events.com"].forEach((s, i) => pdf.text(s, W - M, 40 + i * 13, { align: "right" }));
+  y = 140; pdf.setTextColor(...ink); pdf.setFont("times", "bold"); pdf.setFontSize(24); pdf.text("Quote", M, y);
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(11); pdf.setTextColor(...muted);
+  const who = txt(current.couple) + (current.option ? "  ·  " + txt(current.option) : "") + (current.city ? "  ·  " + txt(current.city) : "");
+  pdf.text("Prepared for " + who, M, y + 20);
+  pdf.text(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), W - M, y + 20, { align: "right" });
+  y += 50;
+  const heading = (s) => { pdf.setFont("times", "bold"); pdf.setFontSize(15); pdf.setTextColor(...maroon); pdf.text(s, M, y); y += 8; pdf.setDrawColor(...line); pdf.line(M, y, W - M, y); y += 18; };
+  const events = current.events.filter((e) => e.name || e.date);
+  if (events.length) {
+    heading("Events");
+    pdf.setFontSize(11);
+    events.forEach((e) => {
+      pdf.setFont("helvetica", "bold"); pdf.setTextColor(...ink); pdf.text(txt(e.name) || "Event", M, y);
+      pdf.setFont("helvetica", "normal"); pdf.setTextColor(...muted);
+      const d = e.date ? new Date(e.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "Date to be confirmed";
+      pdf.text(d, 300, y); if (e.guests) pdf.text(e.guests + " guests", W - M, y, { align: "right" });
+      y += 20;
+    });
+    y += 10;
+  }
+  const items = current.items.filter((it) => it.name || Number(it.amount));
+  if (items.length) {
+    heading(current.breakdown === false ? "What's included" : "Prices");
+    items.forEach((it) => {
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(11); pdf.setTextColor(...ink); pdf.text(txt(it.name) || "Service", M, y);
+      if (current.breakdown !== false) pdf.text(usd(it.amount), W - M, y, { align: "right" });
+      let h = 20;
+      if (it.note) { pdf.setFont("helvetica", "normal"); pdf.setFontSize(9.5); pdf.setTextColor(...muted); const lines = pdf.splitTextToSize(txt(it.note), 330); pdf.text(lines, 170, y); h = Math.max(20, lines.length * 12 + 8); }
+      y += h; pdf.setDrawColor(...line); pdf.line(M, y - 12, W - M, y - 12);
+    });
+    y += 6;
+  }
+  pdf.setFillColor(...ink); pdf.roundedRect(M, y, W - 2 * M, 54, 6, 6, "F");
+  pdf.setTextColor(242, 193, 78); pdf.setFont("helvetica", "bold"); pdf.setFontSize(10); pdf.text("TOTAL", M + 16, y + 32);
+  pdf.setTextColor(255, 255, 255); pdf.setFont("times", "bold"); pdf.setFontSize(26); pdf.text(usd(total()), W - M - 16, y + 36, { align: "right" });
+  y += 84;
+  heading("Payment schedule");
+  const t = total(), a = Math.round(t * 0.3), b = Math.round(t * 0.5);
+  [["30% deposit (non-refundable)", "Within 24 hours of booking", a], ["50% second payment", "One week before the first event", b], ["20% final payment", "Within 2 days after the last event", t - a - b]].forEach(([k, w, v]) => {
+    pdf.setFont("helvetica", "bold"); pdf.setFontSize(11); pdf.setTextColor(...ink); pdf.text(k, M, y);
+    pdf.setFont("helvetica", "normal"); pdf.setTextColor(...muted); pdf.text(w, 260, y);
+    pdf.setFont("helvetica", "bold"); pdf.setTextColor(...ink); pdf.text(usd(v), W - M, y, { align: "right" }); y += 20;
+  });
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.setTextColor(...muted);
+  pdf.text("All other terms follow our Standard Service Terms at v5-events.com/terms.", M, 740);
+  pdf.text("V5 Events · v5-events.com · v5eventhub@gmail.com · (425) 503-1212", M, 756);
+  return pdf;
+}
+$("pdf").addEventListener("click", async () => {
+  if (!window.jspdf) return status("The PDF maker didn't load. Refresh the page and try again.", true);
+  if (!current.couple.trim()) { $("couple").focus(); return status("Add the couple or client names first.", true); }
+  const name = "V5-Events-Quote-" + (current.couple + (current.option ? "-" + current.option : "")).replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".pdf";
+  const pdf = buildPdf();
+  const downloads = await claude.use("downloads").catch(() => null);
+  if (!downloads) return status("Downloads aren't available in this view. Open the page on claude.ai.", true);
+  try { await downloads.save({ filename: name, data: pdf.output("blob") }); status("PDF ready: " + name); }
+  catch (e) { status("The PDF wasn't saved. Try again.", true); }
+});
+
+current = blank(); render();
+
+// Saved quotes live in the artifact's database, one document per quote.
+(async () => {
+  if (!window.claude?.use) { renderList(); return; }
+  const timer = setTimeout(() => { if (!quotes.length) $("list").innerHTML = '<p class="empty">Saved quotes are taking a while to load…</p>'; }, 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(timer); renderList(); return; }
+  db.collection("quotes").onSnapshot((snap) => {
+    clearTimeout(timer);
+    quotes = snap.docs.filter((d) => d.exists).map((d) => d.data()).sort((x, y) => String(y.updated || "").localeCompare(String(x.updated || "")));
+    renderList();
+  }, () => { clearTimeout(timer); $("list").innerHTML = '<p class="empty">Saved quotes could not load. Refresh to try again.</p>'; });
+})();
+}
+</script>
+</body>
+</html>
