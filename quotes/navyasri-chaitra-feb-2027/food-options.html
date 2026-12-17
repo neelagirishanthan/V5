@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V5 Events Food Options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600;700&family=Martel+Sans:wght@700;800&display=swap">
+<style>
+:root { --ink: #2a1418; --muted: #6a5558; --line: #eadfd9; --maroon: #9b1c2c; --haldi: #e3a514; --leaf: #2f6b3a; --leaf-soft: #e6f2e8; --nv: #b3261e; --nv-soft: #fbe9e7; --paper: #fbf6f2; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1080px; background: var(--paper); color: var(--ink); font: 22px/1.35 "Hind", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.top { background: var(--maroon); color: #fff; padding: 36px 48px 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+.brand { font: 400 46px/1 "Rozha One", Georgia, serif; }
+.brand span { color: #f2c14e; }
+.who { text-align: right; font-size: 21px; color: #f6e4e4; line-height: 1.4; }
+.who b { display: block; color: #fff; font: 700 26px/1.2 "Martel Sans", Arial, sans-serif; }
+.band { height: 10px; background: repeating-linear-gradient(90deg, var(--haldi) 0 22px, #fff 22px 28px, var(--leaf) 28px 38px, #fff 38px 44px); }
+h1 { font: 400 52px/1.05 "Rozha One", Georgia, serif; margin: 34px 48px 6px; }
+.lede { margin: 0 48px 26px; color: var(--muted); font-size: 22px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 0 48px; }
+.colhead { display: flex; align-items: center; gap: 12px; font: 800 26px/1 "Martel Sans", Arial, sans-serif; padding: 14px 18px; border-radius: 14px; margin-bottom: 16px; }
+.colhead.v { background: var(--leaf-soft); color: var(--leaf); }
+.colhead.n { background: var(--nv-soft); color: var(--nv); }
+.mark { flex: none; width: 24px; height: 24px; border: 3px solid currentColor; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; }
+.mark::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 22px; }
+.card .hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 14px; border-bottom: 1.5px solid var(--line); }
+.card .hd h2 { margin: 0; font: 400 32px/1 "Rozha One", Georgia, serif; }
+.tag { font: 800 15px/1 "Martel Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #7a4f00; background: #fdeec4; padding: 8px 12px; border-radius: 999px; }
+.card.v .hd { border-top: 6px solid var(--leaf); }
+.card.n .hd { border-top: 6px solid var(--nv); }
+.card .bd { padding: 12px 20px 16px; }
+.grp { margin-top: 10px; }
+.grp:first-child { margin-top: 0; }
+.grp h3 { margin: 0 0 6px; font: 800 15px/1.2 "Martel Sans", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--maroon); }
+.grp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.grp li { display: flex; gap: 10px; align-items: baseline; font-size: 22px; }
+.cnt { flex: none; min-width: 30px; height: 30px; border-radius: 8px; background: var(--paper); border: 1.5px solid var(--line); font: 800 17px/28px "Martel Sans", Arial, sans-serif; text-align: center; color: var(--maroon); }
+.cnt.dot { border: 0; background: none; color: var(--muted); }
+.cnt.dot::before { content: "•"; font-size: 22px; }
+li small { display: block; font-size: 17.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+li .nvdot, li .vdot { flex: none; width: 15px; height: 15px; border: 2px solid; border-radius: 2px; position: relative; top: 2px; display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; }
+li .vdot { border-color: var(--leaf); } li .vdot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+li .nvdot { border-color: var(--nv); } li .nvdot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nv); }
+.foot { margin: 8px 48px 0; padding: 22px 0 32px; border-top: 2px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font-size: 19px; }
+.foot b { color: var(--maroon); font-family: "Martel Sans", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">V5 <span>Events</span></div>
+  <div class="who"><b>Navyasri &amp; Chaitra tej</b>February 2027 · Bellevue</div>
+</div>
+<div class="band"></div>
+
+<h1>Food options</h1>
+<p class="lede">Two vegetarian and two non-vegetarian menus to choose from. Numbers show how many dishes of each kind.</p>
+
+<div class="cols" id="cols"></div>
+
+<div class="foot"><span><b>V5 Events</b> · v5-events.com</span><span>(425) 503-1212 · v5eventhub@gmail.com</span></div>
+
+<script>
+// n: dish count (blank = one), note: choices shown under the dish, mark: "v"/"n" for mixed menus.
+const menus = {
+  veg: [
+    { title: "Option 1", groups: [
+      ["Mains", [[1, "Veg curry"], [1, "Veg fry"], [1, "Flavoured rice"], ["", "White rice"], ["", "Roti"]]],
+      ["Dal & sides", [["", "Dal"], ["", "Rasam / Sambar"], ["", "Papad / Fryums"], ["", "Curd"]]],
+      ["Sweet", [["", "Sweet / Dessert"]]],
+    ]},
+    { title: "Option 2", tag: "Premium", groups: [
+      ["Sweet & starters", [[1, "Authentic sweet", "Poornam, Bobbatlu or Laddu"], [2, "Veg starters", "Mirchi bajji, Masala vada, Medu vada, Aratikaya bajji or Cut mirchi"]]],
+      ["Mains", [[2, "Veg curries"], [1, "Veg fry"], [1, "Flavoured rice"], [1, "Biryani"], ["", "White rice"], ["", "Roti"]]],
+      ["Dal & sides", [["", "Dal"], ["", "Rasam / Sambar"], ["", "Roti pachadi"], ["", "Raita"], ["", "Curd"], ["", "Papad"], ["", "Fryums"]]],
+      ["For kids", [["", "Noodles"], ["", "Paneer dish"]]],
+      ["Dessert", [["", "Ice cream"], ["", "Dessert"]]],
+    ]},
+  ],
+  nonveg: [
+    { title: "Option 1", groups: [
+      ["Starters", [[1, "Salad", "", "v"], [2, "Non-veg starters", "", "n"], [1, "Veg starter", "", "v"]]],
+      ["Mains", [[1, "Non-veg biryani", "", "n"], [1, "Veg biryani", "", "v"], [1, "Non-veg curry", "", "n"], [1, "Veg curry", "", "v"], ["", "White rice"], ["", "Roti / Naan"]]],
+      ["Sides", [["", "Curd"]]],
+      ["Dessert", [["", "Ice cream"], ["", "Dessert"]]],
+    ]},
+    { title: "Option 2", groups: [
+      ["Starters", [[1, "Salad", "Carrot, cucumber, onion and lemon", "v"], [2, "Non-veg starters", "", "n"], [2, "Veg starters", "", "v"]]],
+      ["Mains", [[2, "Non-veg biryanis", "", "n"], [1, "Veg biryani", "", "v"], [1, "Non-veg curry", "", "n"], [1, "Veg curry", "", "v"], ["", "White rice"], ["", "Roti / Naan"]]],
+      ["Dal & sides", [["", "Dal / Rasam / Sambar"], ["", "Curd"], ["", "Papad"], ["", "Fryums"]]],
+      ["For kids", [["", "Veg noodles"], ["", "Paneer butter masala"]]],
+      ["Dessert", [["", "Ice cream"], ["", "Dessert"]]],
+    ]},
+  ],
+};
+const item = ([n, name, note, mark]) => `<li><span class="cnt${n ? "" : " dot"}">${n || ""}</span><span>${name}${mark ? `<span class="${mark === "n" ? "nvdot" : "vdot"}"></span>` : ""}${note ? `<small>${note}</small>` : ""}</span></li>`;
+const card = (m, kind) => `<div class="card ${kind}"><div class="hd"><h2>${m.title}</h2>${m.tag ? `<span class="tag">${m.tag}</span>` : ""}</div><div class="bd">${
+  m.groups.map(([g, items]) => `<div class="grp"><h3>${g}</h3><ul>${items.map(item).join("")}</ul></div>`).join("")}</div></div>`;
+document.getElementById("cols").innerHTML =
+  `<div><div class="colhead v"><span class="mark"></span>Vegetarian</div>${menus.veg.map((m) => card(m, "v")).join("")}</div>` +
+  `<div><div class="colhead n"><span class="mark"></span>Non-vegetarian</div>${menus.nonveg.map((m) => card(m, "n")).join("")}</div>`;
+</script>
+</body>
+</html>
