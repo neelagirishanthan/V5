@@ -1,12 +1,14 @@
 # Décor references
 
-Stage décor ideas for **Haldi, Pelli Koduku and Pelli Kuthuru**, sorted into two tiers, to show
+Stage décor ideas for **Haldi, Pelli Koduku and Pelli Kuthuru**, sorted into three tiers (simple, medium, heavy), to show
 clients and to brief the décor vendor. Saved 25 December 2026.
 
 These are reference photos collected from elsewhere, not V5's own work. Keep them internal:
 don't put them on the website or in client documents as V5's work. Two simple ones
-(simple-04, simple-05) carry another decorator's watermark (decorbykrishna.com), and medium-19
-carries one too (Aalaya Decors).
+(simple-04, simple-05) carry another decorator's watermark (decorbykrishna.com), medium-19
+carries one (Aalaya Decors), and heavy-08, heavy-10, heavy-14 (decorbykrishna.com) and heavy-15
+(Tradi_Decors) do too. Several heavy ones are phone screenshots of social posts, with the
+account names showing (thesacredspacesdecors, kcraft_a_life).
 
 ## Simple tier (`simple/`)
 
@@ -57,3 +59,29 @@ Common elements in the medium tier: a printed or patterned backdrop (tiles, bird
 lotus, painted art) or a fuller garland wall, larger fresh flower arrangements, a statement seat
 (carved chair, sofa or twin low seats) and more layered props (screens, canopies, hanging bowls,
 lanterns). 18–20 are evening setups that may suit Sangeeth or a reception.
+
+## Heavy tier (`heavy/`)
+
+| # | File | Setting | What's in it |
+|---|------|---------|--------------|
+| 1 | heavy-01.jpg | Outdoor rooftop | Full wall of white marigold strands with yellow marigold drops in a thick greenery frame, gold lotus lamps on stands, large terracotta lotus urli with brass pots, carved wooden side cabinets, mixed flower arrangements |
+| 2 | heavy-02.jpg | Outdoor | Solid white-flower frame around a wall of white and yellow strands, wooden bench, carved side tables, tall gold urns of white and yellow flowers, yellow and white floral floor motifs, palm-print floor |
+| 3 | heavy-03.jpg | Outdoor lawn | Free-standing canopy of white jasmine strands with yellow ties under a yellow, white and orange rose top, two gold lotus urlis with gold cube stools, marigold-rimmed gold bowls, brass spires, sunflowers |
+| 4 | heavy-04.jpg | Outdoor | Mustard backdrop with a painted lotus arch panel, marigold and jasmine pillars, red and white hanging drops, gold urli on a large pink, orange and yellow petal rangoli, copper bowls (screenshot, thesacredspacesdecors) |
+| 5 | heavy-05.jpg | Outdoor garden | White strand wall with yellow drops in a greenery frame, twin carved gold seats, brass spires on carved stands, gold bowls on orange, white and red petal circles across the lawn |
+| 6 | heavy-06.jpg | Outdoor, evening | Long rail of yellow and white strands with brass charms and tassels, sunflower clusters along the top, wooden bench with cushions, stacked gold pots, yellow flower baskets |
+| 7 | heavy-07.jpg | Indoor | Dense white strand curtain with yellow drops, white lotus urli with carved gold seat, solid yellow marigold carpet, brass spires, bowls of turmeric, jasmine and rose petals (screenshot, kcraft_a_life) |
+| 8 | heavy-08.jpg | Indoor | Marigold-wrapped frame on a teal backdrop, layered white, orange and yellow marigold swags, hanging strands with parrots, banana plants in brass urlis, brass lamps, maroon floor cloth |
+| 9 | heavy-09.jpg | Indoor stage | Three-panel wall of green hedge and white flowers outlined in mixed roses, large red-and-gold lotus centrepiece, red strand drops, gold stands, mirrored dessert stands in front |
+| 10 | heavy-10.jpg | Indoor | Mango-leaf top over pink, white and green swags with lotus-bud drops, jute centre panel with a painted kolam and wedding procession, peach strand side panels, carved wooden bench, brass lamps, banana plants |
+| 11 | heavy-11.jpg | Indoor | Large Kalamkari-style painted wall of birds and flowers, jasmine pillars, greenery top, gold chair, brass spires, gold pots of flowers, gramophone and clock props, kolam floor |
+| 12 | heavy-12.jpg | Indoor | Red-and-gold silk saree fabric backdrop with an arch, jasmine strands and red flower pillars, woven palm-leaf panels, brass lamps with flowers, gold vases, brass urlis of red and white petals, red carpet runner |
+| 13 | heavy-13.jpg | Indoor | Hanging white, green and purple flower strands, wall of real banana plants, carved white-and-gold seat, brass pots of tuberose and purple flowers, brass lamps, bananas |
+| 14 | heavy-14.jpg | Indoor | Checked handloom fabric wall with carved red top border, cane panels with peacocks and pearl strings, carved wooden screen, two silver chairs, banks of mixed flower pots, red rug |
+| 15 | heavy-15.jpg | Indoor, evening | Three panels of crystal strand curtains on black starlight drapes, pink, white and orange rose tops and floor beds, gold candelabras (Tradi_Decors watermark) |
+| 16 | heavy-16.jpg | Indoor, evening | Gold arches with crystal strands on a dark backdrop, large bed of white and yellow flowers with blue hydrangeas and mirror balls |
+
+Common elements in the heavy tier: full-size custom backdrops (solid flower walls, painted or
+Kalamkari art, silk saree fabric, crystal curtains), large urlis or carved seats on petal rangolis
+or flower carpets, and many more props (banana plants, brass lamps and spires, carved furniture,
+banks of flower pots). 15 and 16 are evening setups that may suit Sangeeth or a reception.
