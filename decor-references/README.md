@@ -5,7 +5,8 @@ clients and to brief the décor vendor. Saved 25 December 2026.
 
 These are reference photos collected from elsewhere, not V5's own work. Keep them internal:
 don't put them on the website or in client documents as V5's work. Two simple ones
-(simple-04, simple-05) carry another decorator's watermark (decorbykrishna.com).
+(simple-04, simple-05) carry another decorator's watermark (decorbykrishna.com), and medium-19
+carries one too (Aalaya Decors).
 
 ## Simple tier (`simple/`)
 
@@ -47,8 +48,12 @@ are evening, party-style setups that may suit Sangeeth or a reception better.
 | 14 | medium-14.jpg | Indoor (home) | Cream printed backdrop with maroon, orange and white garland swags and pillars, banana plant, wooden bench, brass idols |
 | 15 | medium-15.jpg | Indoor | Ganesha line art on a cream wall, wooden slat sides, flower top of pink, purple and white with white strands and tassels, silver carved chair, gold pots of mixed flowers |
 | 16 | medium-16.jpg | Indoor | Painted couple in a red circle under an arch, lattice canopy with red, white and orange strands, large red, white and green arrangements, two silver carved chairs, baskets of marigolds and daisies |
+| 17 | medium-17.png | Indoor | Pink rose and peony garland across the top with pink and white flower drops, pink and ivory drapes, banana plants, two carved gold chairs, tall gold vases of pink roses, brass lamps |
+| 18 | medium-18.jpg | Indoor, evening | Pink and white rose garland across the top, champagne velvet side drapes, black starlight backdrop, hanging glass candle globes, white scalloped sofa, pink and white floor arrangements on gold stands |
+| 19 | medium-19.jpg | Indoor | Dark pleated backdrop with five lit neon arches and gold sequin strands, white flower bed, embroidered Rajasthani umbrellas, pampas grass (Aalaya Decors watermark) |
+| 20 | medium-20.png | Indoor, evening | Pink and red rose top, pink sequin side drapes, black starlight backdrop, hanging glass candle globes, gold candelabras, cream sofa with gold throw, lanterns |
 
 Common elements in the medium tier: a printed or patterned backdrop (tiles, birds and flowers,
 lotus, painted art) or a fuller garland wall, larger fresh flower arrangements, a statement seat
 (carved chair, sofa or twin low seats) and more layered props (screens, canopies, hanging bowls,
-lanterns).
+lanterns). 18–20 are evening setups that may suit Sangeeth or a reception.
