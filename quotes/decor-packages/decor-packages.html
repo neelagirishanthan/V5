@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V5 Events Décor Packages</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600;700&family=Martel+Sans:wght@700;800&display=swap">
+<style>
+@page { size: Letter; margin: 0; }
+:root { --ink: #2a1418; --muted: #64504f; --line: #e6dcd6; --paper: #fbf6f2; --maroon: #9b1c2c; --haldi: #e3a514;
+  --simple: #e3a514; --simple-soft: #fdf3d6; --medium: #d0662a; --medium-soft: #fbe7da; --heavy: #9b1c2c; --heavy-soft: #f6e4e4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--ink); font: 13px/1.45 "Hind", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.55in 0.45in; position: relative; overflow: hidden; break-after: page; background: #fff; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
+.brand { font: 400 24px/1 "Rozha One", Georgia, serif; color: var(--maroon); }
+.brand span { color: var(--haldi); }
+.top small { color: var(--muted); font-size: 11.5px; }
+h1 { font: 400 40px/1.05 "Rozha One", Georgia, serif; margin: 0 0 6px; }
+.lede { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; max-width: 40em; }
+.foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+
+/* Overview */
+.compare { display: grid; grid-template-columns: 0.85fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.compare > div { padding: 10px 13px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.4; }
+.compare .lbl { background: var(--paper); font: 800 10px/1.3 "Martel Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; }
+.compare .hd { padding: 0; border-bottom: 0; }
+.compare .hd img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.compare .hd .nm { padding: 9px 11px 8px; color: #fff; }
+.compare .hd .nm b { display: block; font: 400 22px/1 "Rozha One", Georgia, serif; }
+.compare .hd .nm span { font: 800 9.5px/1 "Martel Sans", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
+.compare .s.hd .nm { background: var(--simple); color: var(--ink); } .compare .m.hd .nm { background: var(--medium); } .compare .h.hd .nm { background: var(--heavy); }
+.compare .s:not(.hd) { background: var(--simple-soft); } .compare .m:not(.hd) { background: var(--medium-soft); } .compare .h:not(.hd) { background: var(--heavy-soft); }
+.compare .last { border-bottom: 0; }
+.dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: 1px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+.dots i.on { background: currentColor; }
+.note { margin-top: 14px; font-size: 11.5px; color: var(--muted); background: var(--paper); border-radius: 8px; padding: 9px 12px; }
+
+/* Tier pages */
+.band { border-radius: 14px; padding: 16px 20px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 14px; }
+.band.s { background: var(--simple-soft); border-left: 8px solid var(--simple); }
+.band.m { background: var(--medium-soft); border-left: 8px solid var(--medium); }
+.band.h { background: var(--heavy-soft); border-left: 8px solid var(--heavy); }
+.band .k { font: 800 10.5px/1 "Martel Sans", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.band h2 { font: 400 36px/1 "Rozha One", Georgia, serif; margin: 6px 0 8px; }
+.band p { margin: 0; font-size: 13px; color: var(--ink); }
+.band ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; }
+.band li { display: flex; gap: 8px; align-items: baseline; }
+.band li b { font-family: "Martel Sans", Arial, sans-serif; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 66px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
+.grid.six { grid-template-rows: repeat(2, 1fr); }
+.grid.eight { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+.grid figure { margin: 0; border-radius: 10px; overflow: hidden; position: relative; background: var(--paper); }
+.grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 9px 7px; font-size: 10.5px; line-height: 1.3; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+</style>
+</head>
+<body>
+
+<!-- Page 1: overview -->
+<section class="page">
+  <div class="top"><div class="brand">V5 <span>Events</span></div><small>Décor packages · Haldi, Pelli Koduku &amp; Pelli Kuthuru</small></div>
+  <h1>Choose your décor level</h1>
+  <p class="lede">Three levels of stage décor. Each step up adds a bigger backdrop, more flowers, a grander seat and more props. The next three pages show examples of each.</p>
+  <div class="compare">
+    <div class="lbl hd" style="background:#fff"></div>
+    <div class="s hd"><img src="img/s3.jpg" alt=""><div class="nm"><span>Level 1</span><b>Simple</b></div></div>
+    <div class="m hd"><img src="img/m2.jpg" alt=""><div class="nm"><span>Level 2</span><b>Medium</b></div></div>
+    <div class="h hd"><img src="img/h3.jpg" alt=""><div class="nm"><span>Level 3</span><b>Heavy</b></div></div>
+
+    <div class="lbl">Backdrop</div>
+    <div class="s">Plain drape or round panel with garland strands</div>
+    <div class="m">Printed or painted backdrop, or a fuller garland wall with swags</div>
+    <div class="h">Full custom wall: solid flowers, painted art or silk fabric, edge to edge</div>
+
+    <div class="lbl">Flowers</div>
+    <div class="s">Marigold and jasmine strands, a few flower bowls</div>
+    <div class="m">Strands plus large fresh flower arrangements</div>
+    <div class="h">Dense flower walls, banks of arrangements, petal rangoli or flower carpet</div>
+
+    <div class="lbl">Seating</div>
+    <div class="s">Gold urli or a simple chair</div>
+    <div class="m">Statement seat: carved chair, sofa or twin seats</div>
+    <div class="h">Carved seats or urli set on a flower carpet or petal design</div>
+
+    <div class="lbl">Props</div>
+    <div class="s">Brass lamps, marigold bowls, banana plants</div>
+    <div class="m">Adds canopies, screens, hanging bowls, lanterns</div>
+    <div class="h">Many props: brass spires and lamps, carved furniture, lotus lamps, real plants</div>
+
+    <div class="lbl">Best for</div>
+    <div class="s">Home ceremonies and small halls</div>
+    <div class="m">Banquet halls and bigger family gatherings</div>
+    <div class="h">Large venues and a stage that's the centre of every photo</div>
+
+    <div class="lbl last">Overall look</div>
+    <div class="s last">Clean and traditional<span class="dots"><i class="on"></i><i></i><i></i></span></div>
+    <div class="m last">Fuller and styled<span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+    <div class="h last">Grand, full stage<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  </div>
+  <p class="note">Photos are inspiration examples to show the style of each level. Your final design, colours and flowers are agreed with you before the event.</p>
+  <div class="foot"><span>V5 Events · v5-events.com</span><span>(425) 503-1212 · v5eventhub@gmail.com</span></div>
+</section>
+
+<!-- Page 2: Simple -->
+<section class="page">
+  <div class="top"><div class="brand">V5 <span>Events</span></div><small>Décor packages</small></div>
+  <div class="band s">
+    <div><div class="k">Level 1</div><h2>Simple</h2><p>Clean, traditional décor with garland strands on a plain or round backdrop. Works beautifully at home or in a small hall.</p></div>
+    <ul>
+      <li><b>Backdrop</b>White or peach drape, or a round panel</li>
+      <li><b>Flowers</b>Marigold and jasmine strands, flower bowls</li>
+      <li><b>Seating</b>Gold urli or a simple chair</li>
+      <li><b>Props</b>Brass lamps, marigold bowls, banana plants</li>
+    </ul>
+  </div>
+  <div class="grid six">
+    <figure><img src="img/s1.jpg" alt=""><figcaption>White drapes with garland strands, gold urli</figcaption></figure>
+    <figure><img src="img/s2.jpg" alt=""><figcaption>Marigold frame outdoors, two urlis</figcaption></figure>
+    <figure><img src="img/s3.jpg" alt=""><figcaption>Round panel with strands and marigold discs</figcaption></figure>
+    <figure><img src="img/s4.jpg" alt=""><figcaption>Round panel in pink and green, banana plants</figcaption></figure>
+    <figure><img src="img/s5.jpg" alt=""><figcaption>Red and white strands, petal chair, coconuts</figcaption></figure>
+    <figure><img src="img/s6.jpg" alt=""><figcaption>Peach backdrop with strands, kolam rug</figcaption></figure>
+  </div>
+  <div class="foot"><span>Inspiration examples · final design agreed with you</span><span>Page 2</span></div>
+</section>
+
+<!-- Page 3: Medium -->
+<section class="page">
+  <div class="top"><div class="brand">V5 <span>Events</span></div><small>Décor packages</small></div>
+  <div class="band m">
+    <div><div class="k">Level 2</div><h2>Medium</h2><p>A styled stage: a printed or painted backdrop or a fuller garland wall, big fresh flower arrangements and a statement seat.</p></div>
+    <ul>
+      <li><b>Backdrop</b>Printed, painted or full garland wall</li>
+      <li><b>Flowers</b>Strands plus large fresh arrangements</li>
+      <li><b>Seating</b>Carved chair, sofa or twin seats</li>
+      <li><b>Props</b>Canopies, screens, hanging bowls, lanterns</li>
+    </ul>
+  </div>
+  <div class="grid eight">
+    <figure><img src="img/m1.jpg" alt=""><figcaption>Tile-print and navy arches, flower frame</figcaption></figure>
+    <figure><img src="img/m2.jpg" alt=""><figcaption>Yellow arches, printed panel, gold urli</figcaption></figure>
+    <figure><img src="img/m3.jpg" alt=""><figcaption>Garland swags, lotus buds, velvet sofa</figcaption></figure>
+    <figure><img src="img/m4.jpg" alt=""><figcaption>Straw fringe, swags, hanging flower bowls</figcaption></figure>
+    <figure><img src="img/m5.jpg" alt=""><figcaption>Strand wall with curtain drape, carved chair</figcaption></figure>
+    <figure><img src="img/m6.jpg" alt=""><figcaption>Bird-print wall, mango-leaf canopy, twin seats</figcaption></figure>
+    <figure><img src="img/m7.jpg" alt=""><figcaption>Painted couple art, strand canopy, silver chairs</figcaption></figure>
+    <figure><img src="img/m8.jpg" alt=""><figcaption>Rose garland top, pink drapes, gold chairs</figcaption></figure>
+  </div>
+  <div class="foot"><span>Inspiration examples · final design agreed with you</span><span>Page 3</span></div>
+</section>
+
+<!-- Page 4: Heavy -->
+<section class="page">
+  <div class="top"><div class="brand">V5 <span>Events</span></div><small>Décor packages</small></div>
+  <div class="band h">
+    <div><div class="k">Level 3</div><h2>Heavy</h2><p>The full stage: a custom backdrop from edge to edge, flowers everywhere and a layered setting that fills the frame.</p></div>
+    <ul>
+      <li><b>Backdrop</b>Solid flower wall, painted art or silk fabric</li>
+      <li><b>Flowers</b>Dense walls, banks of arrangements, petal rangoli</li>
+      <li><b>Seating</b>Carved seats or urli on a flower carpet</li>
+      <li><b>Props</b>Brass spires and lamps, carved furniture, real plants</li>
+    </ul>
+  </div>
+  <div class="grid eight">
+    <figure><img src="img/h1.jpg" alt=""><figcaption>Full strand wall, lotus lamps, big urli</figcaption></figure>
+    <figure><img src="img/h2.jpg" alt=""><figcaption>Solid flower frame, strand wall, gold urns</figcaption></figure>
+    <figure><img src="img/h3.jpg" alt=""><figcaption>Jasmine canopy, two urlis, marigold bowls</figcaption></figure>
+    <figure><img src="img/h4.jpg" alt=""><figcaption>Strand wall, twin gold seats, petal circles</figcaption></figure>
+    <figure><img src="img/h5.jpg" alt=""><figcaption>Flower and hedge panels, lotus centrepiece</figcaption></figure>
+    <figure><img src="img/h6.jpg" alt=""><figcaption>Painted bird-and-flower wall, gold chair</figcaption></figure>
+    <figure><img src="img/h7.jpg" alt=""><figcaption>Silk saree backdrop, palm-leaf panels, lamps</figcaption></figure>
+    <figure><img src="img/h8.jpg" alt=""><figcaption>Wall of banana plants, hanging strands</figcaption></figure>
+  </div>
+  <div class="foot"><span>Inspiration examples · final design agreed with you</span><span>Page 4</span></div>
+</section>
+
+</body>
+</html>
