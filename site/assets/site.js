@@ -10,6 +10,17 @@ if (toggle && menu) {
     if (e.target.closest("a")) { menu.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
   });
 }
+// Packages dropdown: click/tap toggles it (hover and keyboard focus also open it on desktop).
+document.querySelectorAll(".dd").forEach((dd) => {
+  const btn = dd.querySelector(".dd-btn");
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = dd.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  document.addEventListener("click", (e) => { if (!dd.contains(e.target)) { dd.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+  dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { dd.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
+});
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 // Shared calendar helpers: ceremony colours and loading the public calendar.
