@@ -40,12 +40,15 @@ TIERS = [
     },
 ]
 
-# (file stem, caption, evening setup?)
+# (file stem, caption, evening setup?, optional photo credit)
 PHOTOS = {
     "simple": [
         ("simple-01", "White drapes with jasmine and marigold strands, gold urli", False),
         ("simple-02", "Garden marigold frame with twin gold urlis", False),
         ("simple-03", "Round panel with garland strands and flower discs", False),
+        ("simple-04a", "Orange and yellow marigold panels with a wooden bench", False, "decorbykrishna.com"),
+        ("simple-04b", "Green leaf wall with marigold swags and a floral sofa", False, "decorbykrishna.com"),
+        ("simple-05", "Gold marigold arches, rangoli circle and a low peeta", False, "decorbykrishna.com"),
         ("simple-06", "Round panel in pink and green with banana plants", False),
         ("simple-07", "Red and white strands, petal chair and coconuts", False),
         ("simple-08", "Yellow and navy drapes, white strands, gold lanterns", False),
@@ -72,18 +75,25 @@ PHOTOS = {
         ("medium-16", "Painted couple art, strand canopy and silver chairs", False),
         ("medium-17", "Rose garland top, pink drapes and carved gold chairs", False),
         ("medium-18", "Rose top, starlight backdrop and candle globes", True),
+        ("medium-19", "Lit arches with gold sequin strands and Rajasthani umbrellas", True, "Aalaya Decors"),
         ("medium-20", "Rose top, sequin drapes and candelabras", True),
     ],
     "heavy": [
         ("heavy-01", "Full strand wall in greenery, lotus lamps and a big urli", False),
         ("heavy-02", "Solid flower frame around a full strand wall", False),
         ("heavy-03", "Jasmine canopy with twin gold urlis and marigold bowls", False),
+        ("heavy-04", "Mustard lotus-arch backdrop with a big petal rangoli", False, "@thesacredspacesdecors"),
         ("heavy-05", "Strand wall, twin gold seats and petal circles", False),
         ("heavy-06", "Long rail of strands with sunflowers and brass charms", True),
+        ("heavy-07", "White strand curtain, lotus urli seat and a marigold carpet", False, "@kcraft_a_life"),
+        ("heavy-08", "Marigold frame and layered swags on a teal backdrop", False, "decorbykrishna.com"),
         ("heavy-09", "Flower and hedge panels with a red lotus centrepiece", False),
+        ("heavy-10", "Jute panel with a painted procession, swags and lotus buds", False, "decorbykrishna.com"),
         ("heavy-11", "Painted bird-and-flower wall, gold chair, kolam floor", False),
         ("heavy-12", "Silk saree backdrop, palm-leaf panels and brass lamps", False),
         ("heavy-13", "Strands over a wall of banana plants, carved seat", False),
+        ("heavy-14", "Handloom wall, peacock cane panels and a carved screen", False, "decorbykrishna.com"),
+        ("heavy-15", "Crystal curtains on starlight drapes with rose tops", True, "Tradi_Decors"),
         ("heavy-16", "Gold arches, crystal strands and a big flower bed", True),
     ],
 }
@@ -208,15 +218,16 @@ def decor_page():
     sections = ""
     for t in TIERS:
         figs = ""
-        for stem, cap, eve in PHOTOS[t["key"]]:
+        for stem, cap, eve, *cr in PHOTOS[t["key"]]:
             w, h = size(stem)
             tag = '<span class="tag">Evening style</span>' if eve else ""
+            credit = f'<small class="credit">Photo: {esc(cr[0])}</small>' if cr else ""
             figs += f"""
         <figure class="ph-card reveal">
-          <button type="button" class="ph-open" data-full="/images/decor/{stem}.jpg" data-cap="{esc(cap)}" data-tier="{t['name']}">
+          <button type="button" class="ph-open" data-full="/images/decor/{stem}.jpg" data-cap="{esc(cap)}{(" · Photo: " + esc(cr[0])) if cr else ""}" data-tier="{t['name']}">
             <span class="ph-frame"><img src="/images/decor/{stem}-sm.jpg" alt="{esc(t['name'])} décor: {esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async">{tag}<span class="zoom" aria-hidden="true"></span></span>
           </button>
-          <figcaption>{esc(cap)}</figcaption>
+          <figcaption><span>{esc(cap)}{credit}</span></figcaption>
         </figure>"""
         rows = "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in t["incl"])
         sections += f"""
@@ -284,7 +295,7 @@ def decor_page():
         <div>
           <div class="eyebrow">Designed for you</div>
           <h2>Like a style? Let's make it yours.</h2>
-          <p>These {total} photos show the look of each level. Your stage is designed with you: we match the colours, flowers and layout to your ceremony, venue and budget, and agree the design with you before the event.</p>
+          <p>These {total} photos show the look of each level; photos by other decorators are credited under each one. Your stage is designed with you: we match the colours, flowers and layout to your ceremony, venue and budget, and agree the design with you before the event.</p>
         </div>
         <div class="hero-cta"><a class="btn gold" href="/intake/">Request a quote</a><a class="btn outline light" href="tel:+14255031212">Call (425) 503-1212</a></div>
       </div>
