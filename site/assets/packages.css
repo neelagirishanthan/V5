@@ -135,6 +135,75 @@
 .lightbox button:hover { background: rgba(255,255,255,.25); }
 .lb-close { position: absolute; top: 16px; right: 16px; font-size: 30px !important; }
 
+/* Ceremonies covered */
+.cer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.cer-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(42,20,24,.06); display: grid; grid-template-rows: auto 1fr; transition: transform .35s, box-shadow .35s; }
+.cer-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(42,20,24,.12); }
+.cc-img { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 3px solid var(--haldi); }
+.cc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.cer-card:hover .cc-img img { transform: scale(1.06); }
+.cc-body { padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; }
+.cc-body h3 { font: 600 28px/1.05 var(--display); margin: 0; }
+.cc-body p { margin: 0; font-size: 15.5px; color: var(--muted); }
+.where { justify-self: start; margin-top: 4px; font: 800 10.5px/1 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--kumkum); background: var(--blush); padding: 7px 10px; border-radius: 999px; }
+
+/* Level cards: extra detail */
+.tc-tag { margin: 0; font-size: 15.5px; font-weight: 600; }
+.tier-card li.no { color: var(--muted); }
+.tier-card li.no b { opacity: .8; }
+.tier-card li { line-height: 1.4; }
+.tc-meta { display: grid; gap: 7px; font-size: 15px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.tc-meta b { display: block; font: 800 10.5px/1.4 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+h3.sub { font: 600 30px/1.1 var(--display); margin: 44px 0 16px; }
+.compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; }
+.compare-scroll .compare { margin-top: 0; min-width: 760px; }
+.cr > span em.no { color: var(--muted); }
+.cr.ch > b { color: var(--muted); }
+.fine { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Mandap designs */
+.mandap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mandap { margin: 0; background: var(--blush); border: 1px solid var(--line); border-radius: 20px; padding: 10px 10px 16px; display: grid; gap: 10px; transition: transform .35s, box-shadow .35s; }
+.mandap:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(42,20,24,.1); }
+.mandap img { width: 100%; height: auto; border-radius: 14px; }
+.mandap figcaption { padding-inline: 8px; font: 600 21px/1.15 var(--display); display: grid; gap: 4px; }
+.mandap figcaption b { font: 800 10.5px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--kumkum); }
+.lvl-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.lvl { margin: 0; position: relative; border-radius: 20px; padding: 3px; background: var(--gold); box-shadow: 0 12px 28px rgba(42,20,24,.14); }
+.lvl img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 17px; border: 6px solid #fff; }
+.lvl figcaption { position: absolute; left: 18px; bottom: 18px; background: #fff; border-radius: 999px; padding: 8px 14px; font: 800 12px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; display: flex; gap: 8px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.lvl figcaption i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+
+/* Add-ons */
+.addons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.addons li { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--haldi); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+.addons b { font: 600 22px/1.1 var(--display); }
+.addons span { font-size: 15px; color: var(--muted); }
+
+/* Who handles what */
+.scope { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.scope-card { border-radius: 20px; padding: 26px 28px; background: var(--blush); border: 1px solid var(--line); }
+.scope-card.ours { background: linear-gradient(135deg, var(--kumkum-deep), var(--kumkum)); color: #fff; border: 0; }
+.scope-card h3 { font: 600 30px/1.1 var(--display); margin: 0 0 12px; }
+.scope-card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.scope-card p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.scope-card a { color: var(--kumkum); }
+
+.tier-tabs a.plain { color: var(--muted); }
+.tier-tabs a.plain:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
+#ceremonies-covered, #compare, #mandap, #addons, #scope { scroll-margin-top: 130px; }
+
+@media (max-width: 960px) {
+  .cer-grid, .mandap-grid { grid-template-columns: 1fr 1fr; }
+  .lvl-row { grid-template-columns: 1fr; max-width: 560px; }
+  .scope { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cer-grid { grid-template-columns: 1fr; }
+  .mandap-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mandap figcaption { font-size: 17px; }
+}
+
 /* Scroll reveal (only when JS is on) */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -158,7 +227,6 @@
 @media (max-width: 560px) {
   .ph-stack { height: 250px; }
   .tb-incl { grid-template-columns: 1fr; }
-  .compare { display: none; }
   .lightbox { grid-template-columns: 44px minmax(0, 1fr) 44px; padding: 16px 4px; }
   .lightbox button { width: 40px; height: 40px; font-size: 28px; }
 }

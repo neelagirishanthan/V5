@@ -13,7 +13,13 @@ SITE = ROOT / "site"
 TIERS = [
     {
         "key": "simple", "n": "Level 1", "name": "Simple", "color": "#e3a514", "soft": "#fdf3d6", "ink": "#2a1418",
+        "tag": "Three ceremonies, each with one beautiful focal point",
         "lede": "Clean, traditional décor: garland strands on a plain or round backdrop. Beautiful at home or in a small hall.",
+        "cer": [("Bride &amp; Groom", "Round panel or hanging backdrop, a decorated seat and brass lamps"),
+                ("Mehendi &amp; Sangeet", None),
+                ("Haldi", "Marigold garland frame with a haldi tub and brass bowls"),
+                ("Marriage", "The mandap design you choose, a decorated doorway and a welcome sign")],
+        "booth": "Add-on", "flowers": "Artificial flowers", "team": "Setup and teardown",
         "incl": [("Backdrop", "White or peach drape, or a round panel"),
                  ("Flowers", "Marigold and jasmine strands, flower bowls"),
                  ("Seating", "Gold urli or a simple chair"),
@@ -22,16 +28,28 @@ TIERS = [
     },
     {
         "key": "medium", "n": "Level 2", "name": "Medium", "color": "#d0662a", "soft": "#fbe7da", "ink": "#fff",
-        "lede": "A styled stage: a printed or painted backdrop or a fuller garland wall, big fresh flower arrangements and a statement seat.",
+        "tag": "Adds Mehendi &amp; Sangeet, and fuller setups at every ceremony",
+        "lede": "A styled stage: a printed or painted backdrop or a fuller garland wall, big flower arrangements and a statement seat.",
+        "cer": [("Bride &amp; Groom", "+ Fuller garland backdrop, a kolam floor mat and brass urlis"),
+                ("Mehendi &amp; Sangeet", "A draped canopy, photo frame, floor seating and a garlanded dance area with uplights"),
+                ("Haldi", "+ Hanging marigolds and a second haldi tub"),
+                ("Marriage", "+ Fuller garlands on the mandap, a floral aisle, a welcome table and a photo booth")],
+        "booth": "Included", "flowers": "Artificial flowers", "team": "Setup and teardown",
         "incl": [("Backdrop", "Printed, painted or full garland wall"),
-                 ("Flowers", "Strands plus large fresh arrangements"),
+                 ("Flowers", "Strands plus large flower arrangements"),
                  ("Seating", "Carved chair, sofa or twin seats"),
                  ("Props", "Canopies, screens, hanging bowls, lanterns")],
         "best": "Banquet halls and bigger family gatherings",
     },
     {
         "key": "heavy", "n": "Level 3", "name": "Heavy", "color": "#9b1c2c", "soft": "#f6e4e4", "ink": "#fff",
+        "tag": "Everything in Medium, with our richest flowers and details",
         "lede": "The full stage: a custom backdrop from edge to edge, flowers everywhere and a layered setting that fills every photo.",
+        "cer": [("Bride &amp; Groom", "+ Backdrop side panels and a decorated entrance"),
+                ("Mehendi &amp; Sangeet", "+ A decorated entrance, a second photo spot and garlands around the dance area"),
+                ("Haldi", "+ Arch panels with flower clusters and flower stands"),
+                ("Marriage", "+ Our richest flowers on the mandap, a draped walkway, floral elephants and a larger photo booth")],
+        "booth": "Larger photo booth included", "flowers": "A mix of fresh and silk flowers", "team": "Setup and teardown, plus a day-of coordinator",
         "incl": [("Backdrop", "Solid flower wall, painted art or silk fabric"),
                  ("Flowers", "Dense walls, banks of arrangements, petal rangoli"),
                  ("Seating", "Carved seats or urli on a flower carpet"),
@@ -40,9 +58,34 @@ TIERS = [
     },
 ]
 
+CEREMONIES = [
+    ("ceremony-bride-groom", "Bride &amp; Groom", "Pelli Koduku and Pelli Kuthuru, with a decorated seat for each blessing.", "All levels"),
+    ("ceremony-mehendi-sangeet", "Mehendi &amp; Sangeet", "Bright drapes, a photo frame and a dance area with uplights.", "Medium and Heavy"),
+    ("simple-02", "Haldi", "Marigold yellow, with haldi tubs and brass bowls.", "All levels"),
+    ("mandap-medium", "Marriage", "The mandap, and the walk that leads to it.", "All levels"),
+]
+
+MANDAPS = [
+    ("mandap-design-1", "Square frame with hanging garlands"),
+    ("mandap-design-2", "Square frame with coloured drapes"),
+    ("mandap-design-3", "Carved four-pillar with garland swags"),
+    ("mandap-design-4", "Carved four-pillar with a full flower top"),
+]
+
+ADDONS = [
+    ("Engagement décor", "A stage for the engagement, styled to match your level."),
+    ("Reception décor", "Stage and entrance for the reception, at any level."),
+    ("Photo booth", "An add-on with Simple. Included with Medium, and larger with Heavy."),
+    ("Table décor", "Centrepieces and styling for guest tables."),
+    ("Food area décor", "Décor around the buffet and live counters."),
+    ("Grazing table styling", "A styled sweets and snacks table."),
+    ("Full-room draping", "Drapes around the whole hall for a complete look."),
+]
+
 # (file stem, caption, evening setup?, optional photo credit)
 PHOTOS = {
     "simple": [
+        ("mandap-simple", "Marriage mandap at the Simple level: garland swags and hanging strands", False),
         ("simple-01", "White drapes with jasmine and marigold strands, gold urli", False),
         ("simple-02", "Garden marigold frame with twin gold urlis", False),
         ("simple-03", "Round panel with garland strands and flower discs", False),
@@ -57,6 +100,9 @@ PHOTOS = {
         ("simple-11", "Purple drapes with mirror balls", True),
     ],
     "medium": [
+        ("mandap-medium", "Marriage mandap at the Medium level: fuller garlands and floral elephants", False),
+        ("ceremony-bride-groom", "Bride &amp; Groom: garland pillars, hanging bowls and a decorated seat", False),
+        ("ceremony-mehendi-sangeet", "Mehendi &amp; Sangeet: draped frame with flowers and lanterns", False),
         ("medium-01", "Tile-print and navy arches with a flower frame", False),
         ("medium-02", "Yellow arches, printed centre panel and gold urli", False),
         ("medium-03", "Bird-and-flower wall with a carved wooden screen", False),
@@ -79,6 +125,7 @@ PHOTOS = {
         ("medium-20", "Rose top, sequin drapes and candelabras", True),
     ],
     "heavy": [
+        ("mandap-heavy", "Marriage mandap at the Heavy level: our richest flowers", False),
         ("heavy-01", "Full strand wall in greenery, lotus lamps and a big urli", False),
         ("heavy-02", "Solid flower frame around a full strand wall", False),
         ("heavy-03", "Jasmine canopy with twin gold urlis and marigold bowls", False),
@@ -192,24 +239,36 @@ def size(stem):
 
 
 def decor_page():
-    hero_imgs = [("simple-03", "simple"), ("medium-02", "medium"), ("heavy-03", "heavy")]
+    hero_imgs = ["mandap-simple", "mandap-medium", "mandap-heavy"]
     hero = "".join(
         f'<figure class="stack s{i}" style="--c:{TIERS[i]["color"]}"><img src="/images/decor/{st}-sm.jpg" alt="" width="{size(st)[0]}" height="{size(st)[1]}"><figcaption>{TIERS[i]["name"]}</figcaption></figure>'
-        for i, (st, _) in enumerate(hero_imgs))
+        for i, st in enumerate(hero_imgs))
+
+    cer_cards = ""
+    for stem, name, text, where in CEREMONIES:
+        w, h = size(stem)
+        cer_cards += f"""
+        <article class="cer-card reveal">
+          <div class="cc-img"><img src="/images/decor/{stem}-sm.jpg" alt="{name} décor" width="{w}" height="{h}" loading="lazy"></div>
+          <div class="cc-body"><h3>{name}</h3><p>{text}</p><span class="where">{where}</span></div>
+        </article>"""
 
     cards = ""
-    for t in TIERS:
-        cover = {"simple": "simple-01", "medium": "medium-16", "heavy": "heavy-12"}[t["key"]]
+    for ti, t in enumerate(TIERS):
+        cover = f"mandap-{t['key']}"
         w, h = size(cover)
-        rows = "".join(f"<li><b>{k}</b>{v}</li>" for k, v in t["incl"])
+        rows = "".join(
+            f"<li{' class=\"no\"' if v is None else ''}><b>{k}</b>{v if v else 'Not included'}</li>" for k, v in t["cer"])
         cards += f"""
       <a class="tier-card reveal" href="#{t['key']}" style="--c:{t['color']};--soft:{t['soft']};--on:{t['ink']}">
         <div class="tc-img"><img src="/images/decor/{cover}-sm.jpg" alt="" width="{w}" height="{h}" loading="lazy"></div>
         <div class="tc-body">
           <span class="tc-n">{t['n']}</span>
           <h3>{t['name']}</h3>
-          <div class="dots" aria-label="{t['n']} of 3">{''.join('<i class="on"></i>' if j <= TIERS.index(t) else '<i></i>' for j in range(3))}</div>
+          <div class="dots" aria-label="{t['n']} of 3">{''.join('<i class="on"></i>' if j <= ti else '<i></i>' for j in range(3))}</div>
+          <p class="tc-tag">{t['tag']}</p>
           <ul>{rows}</ul>
+          <div class="tc-meta"><span><b>Flowers</b>{t['flowers']}</span><span><b>Our team</b>{t['team']}</span></div>
           <p class="best"><b>Best for</b> {t['best']}</p>
           <span class="tc-go">See {len(PHOTOS[t['key']])} {t['name'].lower()} setups →</span>
         </div>
@@ -222,12 +281,13 @@ def decor_page():
             w, h = size(stem)
             tag = '<span class="tag">Evening style</span>' if eve else ""
             credit = f'<small class="credit">Photo: {esc(cr[0])}</small>' if cr else ""
+            plain = cap.replace("&amp;", "&")
             figs += f"""
         <figure class="ph-card reveal">
-          <button type="button" class="ph-open" data-full="/images/decor/{stem}.jpg" data-cap="{esc(cap)}{(" · Photo: " + esc(cr[0])) if cr else ""}" data-tier="{t['name']}">
-            <span class="ph-frame"><img src="/images/decor/{stem}-sm.jpg" alt="{esc(t['name'])} décor: {esc(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async">{tag}<span class="zoom" aria-hidden="true"></span></span>
+          <button type="button" class="ph-open" data-full="/images/decor/{stem}.jpg" data-cap="{esc(plain)}{(" · Photo: " + esc(cr[0])) if cr else ""}" data-tier="{t['name']}">
+            <span class="ph-frame"><img src="/images/decor/{stem}-sm.jpg" alt="{esc(t['name'])} décor: {esc(plain)}" width="{w}" height="{h}" loading="lazy" decoding="async">{tag}<span class="zoom" aria-hidden="true"></span></span>
           </button>
-          <figcaption><span>{esc(cap)}{credit}</span></figcaption>
+          <figcaption><span>{cap}{credit}</span></figcaption>
         </figure>"""
         rows = "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in t["incl"])
         sections += f"""
@@ -235,7 +295,7 @@ def decor_page():
     <div class="wrap">
       <div class="tier-band reveal">
         <div class="tb-title">
-          <span class="tc-n">{t['n']}</span>
+          <span class="tc-n">{t['n']} · Gallery</span>
           <h2>{t['name']} décor</h2>
           <p>{t['lede']}</p>
         </div>
@@ -246,15 +306,30 @@ def decor_page():
     </div>
   </section>"""
 
-    compare_rows = [("Backdrop", 0), ("Flowers", 1), ("Seating", 2), ("Props", 3)]
-    comp = "".join(
-        f'<div class="cr"><b>{lbl}</b>' + "".join(f'<span style="--c:{t["color"]};--soft:{t["soft"]}">{t["incl"][i][1]}</span>' for t in TIERS) + "</div>"
-        for lbl, i in compare_rows)
-    comp_head = '<div class="cr ch"><b></b>' + "".join(f'<span style="--c:{t["color"]};--on:{t["ink"]}">{t["name"]}</span>' for t in TIERS) + "</div>"
+    def cell(t, v):
+        return f'<span style="--c:{t["color"]};--soft:{t["soft"]}">{v}</span>'
+    comp_head = '<div class="cr ch"><b>Ceremony</b>' + "".join(f'<span style="--c:{t["color"]};--on:{t["ink"]}">{t["name"]}</span>' for t in TIERS) + "</div>"
+    comp = ""
+    for i, (lbl, _) in enumerate(TIERS[0]["cer"]):
+        comp += f'<div class="cr"><b>{lbl}</b>' + "".join(cell(t, t["cer"][i][1] or '<em class="no">Not included</em>') for t in TIERS) + "</div>"
+    for lbl, key in [("Photo booth", "booth"), ("Flowers", "flowers"), ("Our team", "team")]:
+        comp += f'<div class="cr"><b>{lbl}</b>' + "".join(cell(t, t[key]) for t in TIERS) + "</div>"
+    comp += '<div class="cr"><b>Add-ons</b>' + "".join(cell(t, "Engagement and reception décor" + (", photo booth" if t["key"] == "simple" else "")) for t in TIERS) + "</div>"
+
+    mandaps = "".join(f"""
+        <figure class="mandap reveal"><img src="/images/decor/{st}.jpg" alt="Mandap drawing: {cap}" width="800" height="622" loading="lazy"><figcaption><b>Design {i}</b>{cap}</figcaption></figure>""" for i, (st, cap) in enumerate(MANDAPS, 1))
+    levels_row = "".join(
+        f'<figure class="lvl reveal" style="--c:{t["color"]}"><img src="/images/decor/mandap-{t["key"]}-sm.jpg" alt="Mandap at the {t["name"]} level" width="{size("mandap-" + t["key"])[0]}" height="{size("mandap-" + t["key"])[1]}" loading="lazy"><figcaption><i></i>{t["name"]}</figcaption></figure>'
+        for t in TIERS)
+    addons = "".join(f'<li class="reveal"><b>{n}</b><span>{d}</span></li>' for n, d in ADDONS)
 
     total = sum(len(v) for v in PHOTOS.values())
-    html = head("Décor Packages", "V5 Events décor packages for Haldi, Pelli Koduku and Pelli Kuthuru: Simple, Medium and Heavy stage décor, with photos of each style.", "/packages/decor/")
+    html = head("Décor Packages", "V5 Events wedding décor in three levels, Simple, Medium and Heavy, for Bride & Groom, Mehendi & Sangeet, Haldi and the Marriage mandap. See what each level includes, mandap designs, add-ons and photos.", "/packages/decor/")
     html += header("decor")
+    tabs = [("#ceremonies-covered", "Ceremonies", None), ("#compare", "Compare", None), ("#mandap", "Mandap", None), ("#addons", "Add-ons", None)] + [(f'#{t["key"]}', t["name"], t) for t in TIERS]
+    tab_html = "".join(
+        (f'<a href="{h}" style="--c:{t["color"]}"><i></i>{n}<small>{len(PHOTOS[t["key"]])}</small></a>' if t else f'<a href="{h}" class="plain">{n}</a>')
+        for h, n, t in tabs)
     html += f"""
 <main class="pkg">
   <section class="pkg-hero">
@@ -262,8 +337,8 @@ def decor_page():
       <div class="ph-copy">
         {pkg_nav('decor')}
         <div class="eyebrow">Packages · Décor</div>
-        <h1>Stage décor in <em>three levels</em></h1>
-        <p>For Haldi, Pelli Koduku and Pelli Kuthuru. Pick the level that suits your space and your day: each step up brings a bigger backdrop, more flowers, a grander seat and more props.</p>
+        <h1>Wedding décor in <em>three levels</em></h1>
+        <p>One look across every ceremony: Bride &amp; Groom (Pelli Koduku and Pelli Kuthuru), Mehendi &amp; Sangeet, Haldi and the Marriage mandap. Pick how grand you want to go: each level adds fuller setups, richer flowers and more details.</p>
         <div class="hero-cta">
           <a class="btn primary" href="/intake/">Request a quote</a>
           <a class="btn outline" href="#compare">Compare the levels</a>
@@ -273,21 +348,58 @@ def decor_page():
     </div>
   </section>
 
-  <nav class="tier-tabs" aria-label="Décor levels">
-    <div class="wrap">
-      {''.join(f'<a href="#{t["key"]}" style="--c:{t["color"]}"><i></i>{t["name"]}<small>{len(PHOTOS[t["key"]])}</small></a>' for t in TIERS)}
-    </div>
+  <nav class="tier-tabs" aria-label="On this page">
+    <div class="wrap">{tab_html}</div>
   </nav>
+
+  <section class="s" id="ceremonies-covered">
+    <div class="wrap">
+      <div class="s-head"><div><div class="eyebrow">What a package covers</div><h2>Every ceremony, one look</h2><p>Your package decorates each ceremony of the wedding in one matching style. Engagement and reception décor can be added on.</p></div></div>
+      <div class="cer-grid">{cer_cards}
+      </div>
+    </div>
+  </section>
 
   <section class="s tiers" id="compare">
     <div class="wrap">
-      <div class="s-head"><div><div class="eyebrow">Choose your level</div><h2>Simple, Medium or Heavy?</h2><p>Here's what changes at each level. Tap a level to see its photos.</p></div></div>
+      <div class="s-head"><div><div class="eyebrow">Choose how grand you want to go</div><h2>Simple, Medium or Heavy?</h2><p>Each level builds on the one before it. A <b>+</b> means it's added on top of the level to its left.</p></div></div>
       <div class="tier-cards">{cards}
       </div>
-      <div class="compare reveal" role="table" aria-label="What each level includes">{comp_head}{comp}</div>
+      <h3 class="sub reveal">What each step up adds</h3>
+      <div class="compare-scroll reveal"><div class="compare" role="table" aria-label="What each level includes">{comp_head}{comp}</div></div>
+      <p class="fine">Setup and teardown are included at every level. Your final quote depends on your guest count and design.</p>
+    </div>
+  </section>
+
+  <section class="s" id="mandap">
+    <div class="wrap">
+      <div class="s-head"><div><div class="eyebrow">Choose your mandap</div><h2>Pick the mandap you love</h2><p>Every level includes a mandap for the marriage, and you can choose any of these four designs whichever level you pick. Drawings show the shape of each design; colours and flowers are chosen with your family.</p></div></div>
+      <div class="mandap-grid">{mandaps}
+      </div>
+      <h3 class="sub reveal">The same mandap at each level</h3>
+      <div class="lvl-row">{levels_row}
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="addons">
+    <div class="wrap">
+      <div class="s-head"><div><div class="eyebrow">Add-ons</div><h2>Add more to any package</h2><p>Priced in your quote, so you only pay for what you add.</p></div></div>
+      <ul class="addons">{addons}
+      </ul>
     </div>
   </section>
 {sections}
+
+  <section class="s" id="scope">
+    <div class="wrap">
+      <div class="s-head"><div><div class="eyebrow">Who handles what</div><h2>Décor and your venue</h2><p>Décor is quoted on its own, so you can book it with or without our food and venue packages.</p></div></div>
+      <div class="scope">
+        <div class="scope-card ours reveal"><h3>Your décor package</h3><ul><li>Design for every ceremony</li><li>Mandap, stages and lighting</li><li>Entrances, aisle and flowers</li><li>Delivery, setup and teardown</li></ul></div>
+        <div class="scope-card reveal"><h3>Your venue</h3><ul><li>Reception hall and event spaces</li><li>Tables, chairs and linens</li><li>Floor plan and setup times</li><li>Food and service, unless you book our <a href="/packages/food/">food package</a></li></ul><p>Need a hall? See our <a href="/packages/venue/">venue packages</a>.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section class="s">
     <div class="wrap">
@@ -295,7 +407,7 @@ def decor_page():
         <div>
           <div class="eyebrow">Designed for you</div>
           <h2>Like a style? Let's make it yours.</h2>
-          <p>These {total} photos show the look of each level; photos by other decorators are credited under each one. Your stage is designed with you: we match the colours, flowers and layout to your ceremony, venue and budget, and agree the design with you before the event.</p>
+          <p>These {total} photos show the look of each level; photos by other decorators are credited under each one. Your décor is designed with you: we match the colours, flowers and layout to your ceremonies, venue and budget, and agree the design with you before the event.</p>
         </div>
         <div class="hero-cta"><a class="btn gold" href="/intake/">Request a quote</a><a class="btn outline light" href="tel:+14255031212">Call (425) 503-1212</a></div>
       </div>
